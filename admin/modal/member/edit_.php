@@ -1,0 +1,96 @@
+<div class="modal fade" id="edit-<?php echo $member_id; ?>" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-md" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Update Member</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-lg-12">
+            <form method="post" action="model/members/edit_.php">
+                <input type="hidden" name="member_id" value="<?php echo $member_id ?> ">
+              <!-- First Name and Last Name -->
+              <div class="form-row mb-2">
+                <div class="col">
+                  <label for="firstName">First Name</label>
+                  <div class="input-group">
+                    <input type="text" class="form-control" id="firstName" name="firstName" placeholder="First Name" aria-label="firstName" aria-describedby="basic-addon1" required value="<?php echo $first_name; ?>">
+                  </div>
+                </div>
+                <div class="col">
+                  <label for="lastName">Last Name</label>
+                  <div class="input-group">
+                    <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Last Name" aria-label="lastName" aria-describedby="basic-addon1" required value="<?php echo $last_name; ?>">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Birthday -->
+              <div class="form-group mb-2">
+                <label class="text-dark font-weight-medium" for="">Birthday</label>
+                <div class="input-group mb-3">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text mdi mdi-calendar" id="birthday"></span>
+                  </div>
+                  <input type="date" class="form-control" name="birthday" required value="<?php echo $date_of_birth; ?>">
+                </div>
+                <p style="font-size: 90%">ex. Month/Day/Year</p>
+              </div>
+
+              <!-- Gender -->
+              <div class="gender mb-2">
+                <label class="d-block" for="Gender">Gender <i class="mdi mdi-help-circle-outline"></i></label>
+                <div class="custom-control custom-radio d-inline-block mr-3 mb-3">
+                  <input type="radio" id="customRadio4" name="gender" class="custom-control-input" value="Male" required <?php echo ($gender === "Male") ? 'checked' : ''; ?>>
+                  <label class="custom-control-label" for="customRadio4">Male</label>
+                </div>
+                <div class="custom-control custom-radio d-inline-block mr-3 mb-3">
+                  <input type="radio" id="customRadio5" name="gender" value="Female" class="custom-control-input" <?php echo ($gender === "Female") ? 'checked' : ''; ?>>
+                  <label class="custom-control-label" for="customRadio5">Female</label>
+                </div>
+                <div class="custom-control custom-radio d-inline-block mr-3 mb-3">
+                  <input type="radio" id="customRadio6" name="gender" value="Other" class="custom-control-input" <?php echo ($gender === "Other") ? 'checked' : ''; ?>>
+                  <label class="custom-control-label" for="customRadio6">Other</label>
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="form-group mb-2">
+                <label class="text-dark font-weight-medium">Phone</label>
+                <div class="input-group mb-3">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text mdi mdi-phone" id="phone"></span>
+                  </div>
+                  <input type="number" class="form-control" name="phone" required value="<?php echo $phone; ?>">
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group mb-2">
+                <label class="text-dark font-weight-medium">Email</label>
+                <div class="input-group mb-3">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text mdi mdi-email"></span>
+                  </div>
+                  <input type="email" class="form-control" name="email" required value="<?php echo $email; ?>">
+                </div>
+              </div>
+              <!-- Address -->
+              <div class="form-group mb-2">
+                <label for="exampleFormControlTextarea1">Address</label>
+                <textarea class="form-control" id="address" name="address" rows="2" required><?php echo $address; ?></textarea>
+              </div>    </div>
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn btn-danger btn-pill" data-dismiss="modal">Close</button>
+            <button type="submit" name="submit" class="btn btn-success btn-pill">Save</button>
+        </div>
+          </form>
+      </div>
+
+    </div>
+  </div>
+</div>
